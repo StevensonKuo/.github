@@ -33,7 +33,7 @@ on:
         type: string
         default: '*'
       run-phpmd:
-        description: 'Run PHP Mess Detector'
+        description: 'Deprecated and ignored: PHPMD was removed from the CI. Will be dropped in a future release.'
         required: false
         type: boolean
         default: false
@@ -85,13 +85,12 @@ jobs:
       bc-check-version: ${{ inputs.bc-check-version }}
     secrets: inherit
 
-  phpmd:
+  phpmd-deprecation:
     if: ${{ inputs.run-phpmd }}
-    uses: orobundle/.github/.github/workflows/phpmd.yml@main
-    with:
-      php-version: ${{ inputs.php-version }}
-      oro-repository: ${{ inputs.oro-repository }}
-    secrets: inherit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Warn about deprecated input
+        run: echo "::warning title=Deprecated input::'run-phpmd' is ignored, PHPMD was removed from the Oro Extensions CI. Please remove it from your workflow."
 
   phpunit:
     if: ${{ inputs.run-phpunit }}
