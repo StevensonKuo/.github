@@ -58,6 +58,8 @@ jobs:
       - name: Install dependencies
         env:
           COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
+          # Oro 7.0 pins twig/twig versions with security advisories; composer >=2.9 refuses to resolve them otherwise.
+          COMPOSER_NO_BLOCKING: 1
         run: composer install --prefer-dist --no-progress
 
       - name: Install roave/backward-compatibility-check
